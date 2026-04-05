@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading AI Pro - Complete Website</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+            --free-color: #6b7280;
+            --normal-color: #3b82f6;
+            --premium-color: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8fafc;
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-color), #374151);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .subscription-card {
+            border: 3px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .subscription-card.free {
+            border-color: var(--free-color);
+        }
+        
+        .subscription-card.normal {
+            border-color: var(--normal-color);
+            transform: scale(1.05);
+        }
+        
+        .subscription-card.premium {
+            border-color: var(--premium-color);
+        }
+        
+        .subscription-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--danger-color);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .price-tag {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        
+        .ai-agent-badge {
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 5px;
+        }
+        
+        .live-graph-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .alert-card {
+            border-left: 5px solid;
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+        
+        .alert-buy {
+            border-left-color: var(--success-color);
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .alert-sell {
+            border-left-color: var(--danger-color);
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .ai-analysis {
+            background: linear-gradient(90deg, #f0f9ff, #e0f2fe);
+            border-left: 5px solid #3b82f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .btn-subscribe {
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 10px;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .btn-subscribe:hover {
+            transform: scale(1.05);
+        }
+        
+        .ai-agent-panel {
+            background: linear-gradient(90deg, #1e293b, #334155);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #10b981;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .price-change {
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        
+        .price-up {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+        }
+        
+        .price-down {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot"></i> TradingAI Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#alerts"><i class="fas fa-bell"></i> Alerts</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#graph"><i class="fas fa-chart-line"></i> Live Graph</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#subscription"><i class="fas fa-crown"></i> Subscription</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ai-agent"><i class="fas fa-robot"></i> AI Agent</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light ms-2" href="#login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary ms-2" href="#signup"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">
+                        AI-Powered Trading Alerts
+                        <span class="d-block">That Actually Work</span>
+                    </h1>
+                    <p class="lead mb-4">
+                        Our AI agent monitors markets 24/7 and sends instant alerts when prices move. 
+                        Never miss a trading opportunity again.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#subscription" class="btn btn-light btn-lg">
+                            <i class="fas fa-crown"></i> Choose Plan
+                        </a>
+                        <a href="#ai-agent" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-robot"></i> See AI Agent
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h4 class="mb-3"><i class="fas fa-bolt text-warning"></i> Live AI Analysis</h4>
+                            <div class="ai-analysis">
+                                <h5><i class="fas fa-brain"></i> AI Agent Says:</h5>
+                                <p class="mb-2">"Bitcoin showing strong bullish momentum. Expected to reach $65,000 within 24 hours."</p>
+                                <small class="text-muted"><span class="live-indicator"></span> Updated just now</small>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <div class="text-center p-3 border rounded">
+                                        <h3 class="price-change price-up">+3.2%</h3>
+                                        <small>BTC Today</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-3 border rounded">
+                                        <h3 class="price-change price-down">-1.5%</h3>
+                                        <small>ETH Today</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Live Graph Section -->
+        <section id="graph" class="mb-5">
+            <div class="live-graph-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="mb-0"><i class="fas fa-chart-line text-primary"></i> Live Price Graph</h3>
+                    <div>
+                        <span class="me-2"><span class="live-indicator"></span> LIVE</span>
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary btn-sm active" onclick="updateGraph('1h')">1H</button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="updateGraph('24h')">24H</button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="updateGraph('7d')">7D</button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="updateGraph('30d')">30D</button>
+                        </div>
+                    </div>
+                </div>
+                <canvas id="livePriceChart" height="120"></canvas>
+                <div class="row mt-4">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5>BTC</h5>
+                            <h4 class="price-change price-up">$63,450</h4>
+                            <small>+3.2% today</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5>ETH</h5>
+                            <h4 class="price-change price-down">$3,450</h4>
+                            <small>-1.5% today</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5>SOL</h5>
+                            <h4 class="price-change price-up">$175</h4>
+                            <small>+2.1% today</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h5>AI Score</h5>
+                            <h4 class="text-primary">87/100</h4>
+                            <small>Bullish Market</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Subscription Plans -->
+        <section id="subscription" class="mb-5">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-3">Choose Your AI Plan</h2>
+                <p class="lead text-muted">Three subscription levels with AI agent integration</p>
+            </div>
+            
+            <div class="row">
+                <!-- Free Plan -->
+                <div class="col-md-4">
+                    <div class="card subscription-card free">
+                        <div class="card-body p-4">
+                            <h4 class="card-title text-center mb-3">
+                                <i class="fas fa-user"></i> Free
+                            </h4>
+                            <div class="price-tag text-center text-muted">
+                                $0<span class="fs-6">/month</span>
+                            </div>
+                            <p class="text-center text-muted mb-4">Basic AI monitoring</p>
+                            
+                            <ul class="feature-list">
+                                <li>Basic price alerts</li>
+                                <li>24-hour delay</li>
+                                <li>3 assets monitored</li>
+                                <li>Email notifications</li>
+                                <li>Community support</li>
+                                <li class="text-muted"><s>AI agent alerts</s></li>
+                                <li class="text-muted"><s>Live graph access</s></li>
+                                <li class="text-muted"><s>Priority support</s></li>
+                            </ul>
+                            
+                            <button class="btn btn-outline-secondary btn-subscribe mt-3" onclick="subscribe('free')">
+                                <i class="fas fa-check"></i> Get Free Plan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Normal Plan -->
+                <div class="col-md-4">
+                    <div class="card subscription-card normal">
+                        <div class="subscription-badge">POPULAR</div>
+                        <div class="card-body p-4">
+                            <h4 class="card-title text-center mb-3">
+                                <i class="fas fa-bolt"></i> Normal
+                            </h4>
+                            <div class="price-tag text-center text-primary">
+                                $29<span class="fs-6">/month</span>
+                            </div>
+                            <p class="text-center text-muted mb-4">Advanced AI features</p>
+                            
+                            <ul class="feature-list">
+                                <li>Real-time AI alerts</li>
+                                <li>Instant notifications</li>
+                                <li>15 assets monitored</li>
+                                <li>Email + SMS alerts</li>
+                                <li>Priority support</li>
+                                <li>Basic AI agent</li>
+                                <li>Live graph access</li>
+                                <li class="text-muted"><s>Advanced AI analysis</s></li>
+                            </ul>
+                            
+                            <button class="btn btn-primary btn-subscribe mt-3" onclick="subscribe('normal')">
+                                <i class="fas fa-rocket"></i> Get Normal Plan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="col-md-4">
+                    <div class="card subscription-card premium">
+                        <div class="card-body p-4">
+                            <h4 class="card-title text-center mb-3">
+                                <i class="fas fa-crown"></i> Premium
+                            </h4>
+                            <div class="price-tag text-center text-warning">
+                                $99<span class="fs-6">/month</span>
+                            </div>
+                            <p class="text-center text-muted mb-4">Full AI power</p>
+                            
+                            <ul class="feature-list">
+                                <li>Advanced AI agent</li>
+                                <li>Instant all channels</li

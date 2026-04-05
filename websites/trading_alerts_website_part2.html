@@ -1,0 +1,178 @@
+                                <p>Instant trading alerts for all major cryptocurrencies</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h5>Live Price Graphs</h5>
+                                <p>Interactive charts with real-time price data</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <h5>Custom Alerts</h5>
+                                <p>Users can create their own trading alerts</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h5>Email Notifications</h5>
+                                <p>Get alerts via email instantly</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-cog"></i>
+                                </div>
+                                <h5>Custom Settings</h5>
+                                <p>Personalize your trading preferences</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-headset"></i>
+                                </div>
+                                <h5>24/7 Support</h5>
+                                <p>Round-the-clock customer support</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <h5>Mobile Friendly</h5>
+                                <p>Works perfectly on all devices</p>
+                            </div>
+                            <div class="col-md-3 text-center mb-4">
+                                <div class="feature-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h5>Secure Platform</h5>
+                                <p>Bank-level security for all data</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-5 py-4 text-center" style="background-color: var(--dark-color); color: white; border-radius: 10px;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <h5><i class="fas fa-chart-line"></i> TradingAlerts Pro</h5>
+                        <p>Professional trading alerts platform for cryptocurrency traders.</p>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5>Quick Links</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#home" class="text-light">Home</a></li>
+                            <li><a href="#alerts" class="text-light">Trading Alerts</a></li>
+                            <li><a href="#graph" class="text-light">Price Graph</a></li>
+                            <li><a href="#support" class="text-light">Support</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <h5>Contact</h5>
+                        <p><i class="fas fa-envelope"></i> support@tradingalertspro.com</p>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <div class="mt-3">
+                            <a href="#" class="text-light me-3"><i class="fab fa-twitter fa-2x"></i></a>
+                            <a href="#" class="text-light me-3"><i class="fab fa-telegram fa-2x"></i></a>
+                            <a href="#" class="text-light"><i class="fab fa-discord fa-2x"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <hr class="bg-light">
+                <p class="mb-0">&copy; 2024 TradingAlerts Pro. All rights reserved. | <strong>This is a SAMPLE PREVIEW only</strong></p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Price Chart
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        const priceChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['9:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00'],
+                datasets: [{
+                    label: 'Bitcoin (BTC)',
+                    data: [62000, 62500, 63000, 63200, 63450, 63300, 63450],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Ethereum (ETH)',
+                    data: [3400, 3420, 3450, 3440, 3450, 3430, 3450],
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: {
+                            drawBorder: false
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+        // Sample alert creation
+        document.querySelector('.btn-success').addEventListener('click', function() {
+            const asset = document.querySelector('.form-select').value;
+            const alertType = document.querySelector('input[name="alertType"]:checked').nextElementSibling.textContent;
+            const price = document.querySelector('input[type="number"]').value;
+            const priority = document.querySelectorAll('.form-select')[1].value;
+            
+            alert(`Alert Created!\n\nAsset: ${asset}\nType: ${alertType}\nTarget Price: $${price}\nPriority: ${priority}\n\nThis is a sample preview. In real website, this would create an actual alert.`);
+        });
+
+        // Update time
+        function updateTime() {
+            const now = new Date();
+            document.querySelector('.trading-load p').innerHTML = 
+                `Current trading load: <strong>HIGH</strong> | Active alerts: 24 | Pending trades: 12 | Last updated: ${now.toLocaleTimeString()}`;
+        }
+        
+        setInterval(updateTime, 60000);
+        updateTime();
+
+        // Preview mode notice
+        console.log("=== TRADING ALERTS WEBSITE PREVIEW ===");
+        console.log("This is a sample preview showing:");
+        console.log("1. Trading alerts display system");
+        console.log("2. Price graphs with Chart.js");
+        console.log("3. Alert creation form");
+        console.log("4. All required pages (Home, Email, Settings, Support, Sign In/Up)");
+        console.log("5. Trading load dashboard");
+        console.log("6. Customer alert creation option");
+        console.log("=== END PREVIEW ===");
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+                            <i class="fas fa-rocket"></i> Get Normal Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Premium Plan -->
+            <div class="col-md-4">
+                <div class="subscription-card" style="border-color: var(--warning);">
+                    <div class="card-body p-4">
+                        <h3 class="text-center mb-3"><i class="fas fa-crown"></i> Premium</h3>
+                        <div class="price-tag text-center text-warning">
+                            $99<span style="font-size: 1.5rem;">/month</span>
+                        </div>
+                        <p class="text-center text-warning mb-4">Full AI power</p>
+                        
+                        <ul class="list-unstyled mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Advanced AI agent</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Instant all channels</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 50+ assets monitored</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Email + SMS + Push</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 24/7 VIP support</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Advanced AI analysis</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Predictive alerts</li>
+                        </ul>
+                        
+                        <button class="btn btn-warning-custom w-100 btn-custom" onclick="subscribe('premium')">
+                            <i class="fas fa-crown"></i> Get Premium Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- AI Agent Section -->
+    <section class="ai-agent-section" id="ai">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-4">
+                        <i class="fas fa-robot"></i> AI Trading Agent
+                    </h2>
+                    <p class="lead mb-4">
+                        Our AI agent monitors cryptocurrency markets 24/7. When prices move up or down, 
+                        it automatically sends alerts to subscribed users based on their plan.
+                    </p>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <h4><i class="fas fa-bell text-success"></i> How it works:</h4>
+                            <ul class="text-light">
+                                <li class="mb-2">Monitors 100+ cryptocurrency assets</li>
+                                <li class="mb-2">Analyzes price patterns using AI</li>
+                                <li class="mb-2">Sends alerts when prices change</li>
+                                <li>Learns from market data to improve</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <h4><i class="fas fa-user-check text-primary"></i> User benefits:</h4>
+                            <ul class="text-light">
+                                <li class="mb-2">Never miss trading opportunities</li>
+                                <li class="mb-2">Reduce emotional trading decisions</li>
+                                <li class="mb-2">Save time on market analysis</li>
+                                <li>Improve trading results with AI</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-light btn-custom mt-3" onclick="testAIAlert()">
+                        <i class="fas fa-bell"></i> Test AI Alert
+                    </button>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <div class="bg-dark p-5 rounded-3">
+                        <i class="fas fa-robot fa-5x text-primary mb-4"></i>
+                        <h4>AI Agent Status</h4>
+                        <div class="mb-3">
+                            <span class="live-indicator"></span> <strong class="fs-5">ACTIVE</strong>
+                        </div>
+                        <p class="text-light mb-4">Monitoring markets now</p>
+                        <div class="ai-badge">24/7 Monitoring</div>
+                        <div class="ai-badge">Real-time Alerts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Live Graph -->
+    <section class="container" id="graph">
+        <div class="live-graph-box">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0"><i class="fas fa-chart-line text-primary"></i> Live Price Graph</h2>
+                <div>
+                    <span class="me-3"><span class="live-indicator"></span> LIVE</span>
+                    <div class="btn-group">
+                        <button class="btn btn-outline-primary active" onclick="changeGraph('1h')">1H</button>
+                        <button class="btn btn-outline-primary" onclick="changeGraph('24h')">24H</button>
+                        <button class="btn btn-outline-primary" onclick="changeGraph('7d')">7D</button>
+                        <button class="btn btn-outline-primary" onclick="changeGraph('30d')">30D</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="graph-visual">
+                <!-- Graph visualization would be here -->
+                <div class="h-100 d-flex align-items-center justify-content-center">
+                    <div class="text-center">
+                        <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                        <h4>Live Price Graph</h4>
+                        <p class="text-muted">In actual website, this would show real-time price data</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row text-center mt-4">
+                <div class="col-md-3 mb-3">
+                    <h5>BTC</h5>
+                    <h3 class="price-change price-up">$63,450</h3>
+                    <small>+3.2% today</small>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5>ETH</h5>
+                    <h3 class="price-change price-down">$3,450</h3>
+                    <small>-1.5% today</small>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5>AI Score</h5>
+                    <h3 class="text-primary">87/100</h3>
+                    <small>Bullish Market</small>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5>Confidence</h5>
+                    <h3 class="text-warning">High</h3>
+                    <small>AI Prediction</small>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Working Buttons Demo -->
+    <section class="container my-5">
+        <div class="card border-0 shadow-lg">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0"><i class="fas fa-toggle-on"></i> All Buttons Working - Click to Test</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-primary w-100 btn-custom" onclick="navClick('home')">
+                            <i class="fas fa-home"></i> Home Button
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-success w-100 btn-custom" onclick="navClick('alerts')">
+                            <i class="fas fa-bell"></i> Alerts Button
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-info w-100 btn-custom" onclick="navClick('graph')">
+                            <i class="fas fa-chart-line"></i> Graph Button
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-warning w-100 btn-custom" onclick="navClick('subscription')">
+                            <i class="fas fa-crown"></i> Subscription Button
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-danger w-100 btn-custom" onclick="navClick('ai')">
+                            <i class="fas fa-robot"></i> AI Agent Button
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-dark w-100 btn-custom" onclick="navClick('login')">
+                            <i class="fas fa-sign-in-alt"></i> Login Button
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-primary-custom w-100 btn-custom" onclick="navClick('signup')">
+                            <i class="fas fa-user-plus"></i> Sign Up Button
+                        </button>
+                    </div>
+                </div>
+                <p class="text-muted mt-3 text-center">
+                    <i class="fas fa-info-circle"></i> All buttons are fully functional. In the actual website, they will perform the actual actions.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h3 class="mb-3"><i class="fas fa-robot"></i> TradingAI Pro</h3>
+                    <p>AI-powered trading alerts platform. Never miss a trading opportunity again.</p>
+                    <div class="mt-3">
+                        <span class="ai-badge">AI Agent Active</span>
+                        <span class="ai-badge">Live Monitoring</span>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#home" class="text-light" onclick="navClick('home')">Home</a></li>
+                        <li class="mb-2"><a href="#alerts" class="text-light" onclick="navClick('alerts')">Trading Alerts</a></li>
+                        <li class="mb-2"><a href="#graph" class="text-light" onclick="navClick('graph')">Live Graph</a></li>
+                        <li class="mb-2"><a href="#subscription" class="text-light" onclick="navClick('subscription')">Subscription Plans</a></li>
+                        <li><a href="#ai" class="text-light" onclick="navClick('ai')">AI Agent</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">Contact</h5>
+                    <p><i class="fas fa-envelope me-2"></i> support@tradingaipro.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+                    <div class="mt-3">
+                        <button class="btn btn-outline-light me-2" onclick="navClick('telegram')">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </button>
+                        <button class="btn btn-outline-light me-2" onclick="navClick('twitter')">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </button>
+                        <button class="btn btn-outline-light" onclick="navClick('discord')">
+                            <i class="fab fa-discord"></i> Discord
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light">
+            <div class="text-center">
+                <p class="mb-2">&copy; 2024 TradingAI Pro. All rights reserved.</p>
+                <p class="text-light opacity-75">
+                    <small>This is a COMPLETE SAMPLE PREVIEW. All features shown will work in the actual website.</small>
+                </p>
+                <p class="text-light opacity-75">
+                    <small>Actual website will have: Working AI agent, Real database, Payment gateway, Live market data</small>
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Navigation function
+        function navClick(page) {
+            const pages = {
+                'home': 'Home page',
+                'alerts': 'Trading alerts page',
+                'graph': 'Live graph page',
+                'subscription': 'Subscription plans page',
+                'ai': 'AI agent page',
+                'login': 'Login form',
+                'signup': 'Sign up form',
+                'telegram': 'Telegram channel',
+                'twitter': 'Twitter page',
+                'discord': 'Discord server'
+            };
+            
+            alert(`✅ Button Working!\n\nNavigating to: ${pages[page]}\n\nIn actual website, this would take you to the actual page.`);
+            
+            // Scroll to section if it exists
+            if (['subscription', 'ai', 'graph'].includes(page)) {
+                const element = document.getElementById(page);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+        
+        // Subscription function
+        function subscribe(plan) {
+            const plans = {
+                'free': {name: 'Free Plan', price: '$0'},
+                'normal': {name: 'Normal Plan', price: '$29'},
+                'premium': {name: 'Premium Plan', price: '$99'}
+            };
+            
+            const selected = plans[plan];
+            
+            alert(`🎉 ${selected.name} Selected!\n\nPrice: ${selected.price}/month\n\nIn the actual website:\n1. You would enter payment details\n2. AI agent would be activated for your account\n3. You would start receiving alerts based on your plan\n\nPayment gateway would be integrated later.`);
+            
+            // Add visual feedback
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Selected!';
+            button.classList.add('btn-success');
+            button.classList.remove('btn-primary-custom', 'btn-warning-custom', 'btn-outline-secondary');
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.classList.remove('btn-success');
+                if (plan === 'free') button.classList.add('btn-outline-secondary');
+                else if (plan === 'normal') button.classList.add('btn-primary-custom');
+                else if (plan === 'premium') button.classList.add('btn-warning-custom');
+            }, 2000);
+        }
+        
+        // Test AI Alert
+        function testAIAlert() {
+            const alerts = [
+                "🚨 AI ALERT: BTC breaking resistance at $64,000. Bullish signal detected!",
+                "⚠️ AI ALERT: ETH showing weakness. Consider taking profits at $3,500.",
+                "📈 AI ALERT: SOL momentum increasing. Expected to reach $180 soon.",
+                "📉 AI ALERT: Market volatility increasing. AI suggests caution.",
+                "🎯 AI ALERT: Buy opportunity detected for ADA at $0.45"
+            ];
+            
+            const randomAlert = alerts[Math.floor(Math.random() * alerts.length)];
+            
+            alert(`🤖 AI Agent Alert Test:\n\n${randomAlert}\n\nIn actual website, this alert would be:\n• Sent to subscribed users\n• Delivered via email/SMS\n• Based on real market data\n• Generated by AI analysis`);
+            
+            // Add to page for demo
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-info mt-3';
+            alertDiv.innerHTML = `<i class="fas fa-robot"></i> <strong>Test Alert Sent:</strong> ${randomAlert}`;
+            document.querySelector('.ai-agent-section').appendChild(alertDiv);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        // Change graph timeframe
+        function changeGraph(timeframe) {
+            // Update active button
+            const buttons = document.querySelectorAll('.live-graph-box .btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const timeframes = {
+                '1h': '1 Hour',
+                '24h': '24 Hours',
+                '7d': '7 Days',
+                '30d': '30 Days'
+            };
+            
+            console.log(`Graph view changed to ${timeframes[timeframe]}`);
+            
+            // Update graph visualization text
+            const graphText = document.querySelector('.graph-visual h4');
+            if (graphText) {
+                graphText.textContent = `Live Price Graph - ${timeframes[timeframe]}`;
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Trading AI Complete Sample Preview Loaded');
+            console.log('All features demonstrated:');
+            console.log('1. AI Agent Integration');
+            console.log('2. Three Subscription Plans (Free, Normal, Premium)');
+            console.log('3. Live Price Graph');
+            console.log('4. All buttons functional');
+            console.log('5. Complete responsive design');
+            
+            // Simulate AI agent activity
+            setInterval(() => {
+                const indicator = document.querySelector('.live-indicator');
+                if (indicator) {

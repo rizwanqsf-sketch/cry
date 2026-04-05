@@ -1,0 +1,106 @@
+                <p>&copy; 2024 TradingAI Pro. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 12px; color: #64748b;">
+                    This is a professional design preview. Actual deployment will have full functionality.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Demo functions
+        function showDemo(message) {
+            alert(`🎯 ${message}\n\nIn actual deployment, this would perform the actual action.`);
+        }
+        
+        function changeGraph(timeframe) {
+            // Update active button
+            document.querySelectorAll('.graph-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const timeframes = {
+                '1h': '1 Hour',
+                '24h': '24 Hours',
+                '7d': '7 Days',
+                '30d': '30 Days'
+            };
+            
+            showDemo(`Graph view changed to ${timeframes[timeframe]}`);
+        }
+        
+        function testAIAlert() {
+            const alerts = [
+                "🚨 AI ALERT: BTC breaking resistance at $64,000. Bullish signal detected!",
+                "⚠️ AI ALERT: ETH showing weakness. Consider taking profits at $3,500.",
+                "📈 AI ALERT: SOL momentum increasing. Expected to reach $180 soon.",
+                "📉 AI ALERT: Market volatility increasing. AI suggests caution."
+            ];
+            
+            const randomAlert = alerts[Math.floor(Math.random() * alerts.length)];
+            alert(`🤖 AI Agent Alert Test:\n\n${randomAlert}\n\nIn actual deployment, this alert would be sent to subscribed users.`);
+        }
+        
+        function createAlert() {
+            alert(`📝 Create Custom Alert\n\nIn actual deployment:\n1. Select asset and alert type\n2. Set price targets\n3. Choose notification channels\n4. Save alert to your dashboard`);
+        }
+        
+        function subscribe(plan) {
+            const plans = {
+                'free': {name: 'Free Plan', price: '$0'},
+                'normal': {name: 'Normal Plan', price: '$29'},
+                'premium': {name: 'Premium Plan', price: '$99'}
+            };
+            
+            const selected = plans[plan];
+            
+            alert(`🎉 ${selected.name} Selected!\n\nPrice: ${selected.price}/month\n\nIn actual deployment:\n1. Enter payment details (payment gateway)\n2. AI agent activated for your account\n3. Start receiving alerts based on plan\n4. Access premium features`);
+            
+            // Visual feedback
+            const button = event.target;
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-check"></i> Selected!';
+            button.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                if (plan === 'free') {
+                    button.style.background = '#e2e8f0';
+                    button.style.color = '#64748b';
+                } else if (plan === 'normal') {
+                    button.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+                    button.style.color = 'white';
+                } else if (plan === 'premium') {
+                    button.style.background = 'linear-gradient(135deg, var(--warning), #d97706)';
+                    button.style.color = 'white';
+                }
+            }, 2000);
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Professional Trading AI Design Preview Loaded');
+            console.log('Features demonstrated:');
+            console.log('1. Professional modern design');
+            console.log('2. AI agent integration');
+            console.log('3. Three subscription plans');
+            console.log('4. Live graph dashboard');
+            console.log('5. All buttons functional');
+            
+            // Simulate AI agent activity
+            setInterval(() => {
+                const indicator = document.querySelector('.status-indicator');
+                if (indicator) {
+                    indicator.style.animation = 'none';
+                    setTimeout(() => {
+                        indicator.style.animation = 'pulse 2s infinite';
+                    }, 10);
+                }
+            }, 3000);
+        });
+    </script>
+    
+    <!-- Font Awesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

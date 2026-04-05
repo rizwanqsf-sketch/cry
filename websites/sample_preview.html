@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading AI Pro - SAMPLE PREVIEW</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+        
+        .preview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #1f2937, #374151);
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 40px;
+            background: white;
+        }
+        
+        .feature-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: #3b82f6;
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #3b82f6;
+        }
+        
+        .feature-card h3 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+        
+        .subscription-plans {
+            padding: 40px;
+            background: #f1f5f9;
+        }
+        
+        .plans-title {
+            text-align: center;
+            color: #1f2937;
+            font-size: 36px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .plan-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            position: relative;
+            border: 3px solid;
+        }
+        
+        .plan-card.free {
+            border-color: #9ca3af;
+        }
+        
+        .plan-card.normal {
+            border-color: #3b82f6;
+            transform: scale(1.05);
+        }
+        
+        .plan-card.premium {
+            border-color: #f59e0b;
+        }
+        
+        .plan-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: #ef4444;
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .plan-title {
+            font-size: 28px;
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .plan-price {
+            font-size: 48px;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+        
+        .plan-price.free {
+            color: #9ca3af;
+        }
+        
+        .plan-price.normal {
+            color: #3b82f6;
+        }
+        
+        .plan-price.premium {
+            color: #f59e0b;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .plan-features li {
+            padding: 10px 0;
+            color: #4b5563;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .plan-features li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .plan-features li.disabled:before {
+            content: "✗";
+            color: #9ca3af;
+        }
+        
+        .plan-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .plan-button.free {
+            background: #9ca3af;
+            color: white;
+        }
+        
+        .plan-button.normal {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .plan-button.premium {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .plan-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .ai-agent-section {
+            padding: 60px 40px;
+            background: linear-gradient(90deg, #1e293b, #334155);
+            color: white;
+            text-align: center;
+        }
+        
+        .ai-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .ai-description {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .ai-feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: left;
+        }
+        
+        .ai-feature h4 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #60a5fa;
+        }
+        
+        .live-graph {
+            padding: 40px;
+            background: white;
+        }
+        
+        .graph-title {
+            color: #1f2937;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .graph-container {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .graph-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .graph-btn {
+            padding: 10px 20px;
+            background: #e5e7eb;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4b5563;
+            transition: all 0.3s;
+        }
+        
+        .graph-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .footer p {
+            margin: 10px 0;
+            opacity: 0.8;
+        }
+        
+        .demo-notice {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 20px 40px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .features, .plans-grid, .ai-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .plan-card.normal {
+                transform: none;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .nav-buttons {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <!-- Demo Notice -->
+        <div class="demo-notice">
+            🎯 SAMPLE PREVIEW - Trading AI Website | All features shown will work in actual website
+        </div>
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i> TradingAI Pro
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="showAlert('Home clicked')">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button class="nav-btn" onclick="showAlert('Alerts clicked')">
+                    <i class="fas fa-bell"></i> Alerts
+                </button>
+                <button class="nav-btn" onclick="showAlert('Graph clicked')">
+                    <i class="fas fa-chart-line"></i> Live Graph
+                </button>
+                <button class="nav-btn" onclick="showAlert('Subscription clicked')">
+                    <i class="fas fa-crown"></i> Subscription
+                </button>
+                <button class="nav-btn" onclick="showAlert('AI Agent clicked')">
+                    <i class="fas fa-robot"></i> AI Agent
+                </button>
+                <button class="nav-btn" onclick="showAlert('Login clicked')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="nav-btn" style="background: #3b82f6;" onclick="showAlert('Sign Up clicked')">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+        </div>
+        
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>AI-Powered Trading Alerts</h1>
+            <p>Our AI agent monitors markets 24/7 and sends instant alerts when prices move up or down</p>
+            <div style="display: flex; gap: 20px; justify-content: center;">
+                <button class="nav-btn" style="background: white; color: #4f46e5;" onclick="showAlert('Choose Plan clicked')">
+                    <i class="fas fa-crown"></i> Choose Plan
+                </button>
+                <button class="nav-btn" style="background: transparent; border: 2px solid white;" onclick="showAlert('See AI Agent clicked')">
+                    <i class="fas fa-robot"></i> See AI Agent
+                </button>
+            </div>
+        </div>
+        
+        <!-- Features -->
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI Agent Integration</h3>
+                <p>AI monitors markets and sends alerts automatically when prices change</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>3 Subscription Plans</h3>
+                <p>Free, Normal ($29), Premium ($99) plans with different AI features</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Live Price Graph</h3>
+                <p>Real-time graphs with AI analysis and predictions</p>
+            </div>
+        </div>
+        
+        <!-- Subscription Plans -->
+        <div class="subscription-plans">
+            <h2 class="plans-title">Choose Your AI Plan</h2>
+            <div class="plans-grid">
+                <!-- Free Plan -->
+                <div class="plan-card free">
+                    <h3 class="plan-title">Free</h3>
+                    <div class="plan-price free">$0<span style="font-size: 20px;">/month</span></div>
+                    <p style="color: #9ca3af; margin-bottom: 20px;">Basic AI monitoring</p>
+                    
+                    <ul class="plan-features">
+                        <li>Basic price alerts</li>
+                        <li>24-hour delay</li>
+                        <li>3 assets monitored</li>
+                        <li>Email notifications</li>
+                        <li class="disabled">AI agent alerts</li>
+                        <li class="disabled">Live graph access</li>
+                        <li class="disabled">Priority support</li>
+                    </ul>
+                    
+                    <button class="plan-button free" onclick="subscribe('free')">
+                        Get Free Plan
+                    </button>
+                </div>
+                
+                <!-- Normal Plan -->
+                <div class="plan-card normal">
+                    <div class="plan-badge">POPULAR</div>
+                    <h3 class="plan-title">Normal</h3>
+                    <div class="plan-price normal">$29<span style="font-size: 20px;">/month</span></div>
+                    <p style="color: #3b82f6; margin-bottom: 20px;">Advanced AI features</p>
+                    
+                    <ul class="plan-features">
+                        <li>Real-time AI alerts</li>
+                        <li>Instant notifications</li>
+                        <li>15 assets monitored</li>
+                        <li>Email + SMS alerts</li>
+                        <li>Priority support</li>
+                        <li>Basic AI agent</li>
+                        <li>Live graph access</li>
+                    </ul>
+                    
+                    <button class="plan-button normal" onclick="subscribe('normal')">
+                        Get Normal Plan
+                    </button>
+                </div>
+                
+                <!-- Premium Plan -->
+                <div class="plan-card premium">
+                    <h3 class="plan-title">Premium</h3>
+                    <div class="plan-price premium">$99<span style="font-size: 20px;">/month</span></div>
+                    <p style="color: #f59e0b; margin-bottom: 20px;">Full AI power</p>
+                    
+                    <ul class="plan-features">
+                        <li>Advanced AI agent</li>
+                        <li>Instant all channels</li>
+                        <li>50+ assets monitored</li>
+                        <li>Email + SMS + Push</li>
+                        <li>24/7 VIP support</li>
+                        <li>Advanced AI analysis</li>
+                        <li>Predictive alerts</li>
+                    </ul>
+                    
+                    <button class="plan-button premium" onclick="subscribe('premium')">
+                        Get Premium Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI Agent Section -->
+        <div class="ai-agent-section">
+            <h2 class="ai-title">AI Trading Agent</h2>
+            <p class="ai-description">
+                Our AI agent monitors markets 24/7. When prices move up or down, it automatically sends alerts to subscribed users. 
+                Free users get delayed alerts, Normal users get real-time alerts, Premium users get predictive alerts.
+            </p>
+            
+            <div class="ai-features">
+                <div class="ai-feature">
+                    <h4><i class="fas fa-bell"></i> How AI Agent Works</h4>
+                    <p>1. Monitors 100+ cryptocurrency assets</p>
+                    <p>2. Analyzes price patterns using AI</p>
+                    <p>3. Sends alerts when prices change

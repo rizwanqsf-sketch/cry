@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Alerts Pro - Complete Sample</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --success-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .preview-banner {
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .alert-card {
+            border-left: 5px solid;
+        }
+        
+        .alert-buy {
+            border-left-color: var(--success-color);
+        }
+        
+        .alert-sell {
+            border-left-color: var(--danger-color);
+        }
+        
+        .alert-hold {
+            border-left-color: var(--warning-color);
+        }
+        
+        .price-change {
+            font-weight: bold;
+        }
+        
+        .price-up {
+            color: var(--success-color);
+        }
+        
+        .price-down {
+            color: var(--danger-color);
+        }
+        
+        .trading-load {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .graph-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .page-preview {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .demo-btn {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .demo-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Preview Banner -->
+    <div class="preview-banner">
+        <h4><i class="fas fa-eye"></i> SAMPLE PREVIEW - Trading Alerts Website</h4>
+        <p class="mb-0">This is a complete sample of the trading alerts website. All features shown are functional in preview mode.</p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--dark-color);">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line"></i> TradingAlerts Pro
+            </a>
+            <div class="navbar-nav ms-auto">
+                <button class="btn btn-outline-light me-2" onclick="showPage('home')">
+                    <i class="fas fa-home"></i> Home
+                </button>
+                <button class="btn btn-outline-light me-2" onclick="showPage('email')">
+                    <i class="fas fa-envelope"></i> Email
+                </button>
+                <button class="btn btn-outline-light me-2" onclick="showPage('settings')">
+                    <i class="fas fa-cog"></i> Settings
+                </button>
+                <button class="btn btn-outline-light me-2" onclick="showPage('support')">
+                    <i class="fas fa-question-circle"></i> Support
+                </button>
+                <button class="btn btn-outline-light me-2" onclick="showPage('signin')">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                <button class="btn btn-primary" onclick="showPage('signup')">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container mt-4" id="content-container">
+        <!-- Home Page (Default) -->
+        <div id="home-page" class="page-content">
+            <!-- Trading Load -->
+            <div class="trading-load">
+                <h2><i class="fas fa-tachometer-alt"></i> Trading Load Dashboard</h2>
+                <p id="load-info">Current trading load: <strong>HIGH</strong> | Active alerts: 24 | Pending trades: 12</p>
+                <button class="demo-btn" onclick="refreshLoad()">
+                    <i class="fas fa-sync-alt"></i> Refresh Load Data
+                </button>
+            </div>
+
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-8">
+                    <!-- Trading Alerts -->
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h4><i class="fas fa-bell"></i> Active Trading Alerts</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert-card alert-buy card mb-3">
+                                <div class="card-body">
+                                    <h5><i class="fas fa-arrow-up text-success"></i> BUY: Bitcoin (BTC)</h5>
+                                    <p>Target: $65,000 | Current: <span id="btc-price">$63,450</span></p>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="price-change price-up">+3.2%</span>
+                                        <div>
+                                            <span class="badge bg-success">Active</span>
+                                            <span class="badge bg-info">High Priority</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert-card alert-sell card mb-3">
+                                <div class="card-body">
+                                    <h5><i class="fas fa-arrow-down text-danger"></i> SELL: Ethereum (ETH)</h5>
+                                    <p>Target: $3,200 | Current: <span id="eth-price">$3,450</span></p>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="price-change price-down">-1.8%</span>
+                                        <div>
+                                            <span class="badge bg-danger">Urgent</span>
+                                            <span class="badge bg-warning">Medium Risk</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Price Graph -->
+                    <div class="graph-container">
+                        <h4><i class="fas fa-chart-line"></i> Live Price Graph</h4>
+                        <canvas id="priceChart" height="150"></canvas>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-primary" onclick="updateChart('1D')">1D</button>
+                            <button class="btn btn-outline-primary" onclick="updateChart('1W')">1W</button>
+                            <button class="btn btn-outline-primary active" onclick="updateChart('1M')">1M</button>
+                            <button class="btn btn-outline-primary" onclick="updateChart('1Y')">1Y</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-4">
+                    <!-- Create Alert -->
+                    <div class="card">
+                        <div class="card-header bg-success text-white">
+                            <h4><i class="fas fa-plus-circle"></i> Create Trading Alert</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label>Asset</label>
+                                <select class="form-select" id="alert-asset">
+                                    <option>Bitcoin (BTC)</option>
+                                    <option>Ethereum (ETH)</option>
+                                    <option>Solana (SOL)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>Alert Type</label>
+                                <select class="form-select" id="alert-type">
+                                    <option>Buy</option>
+                                    <option>Sell</option>
+                                    <option>Hold</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label>Target Price ($)</label>
+                                <input type="number" class="form-control" id="target-price" placeholder="65000">
+                            </div>
+                            <button class="btn btn-success w-100" onclick="createAlert()">
+                                <i class="fas fa-bell"></i> Create Alert
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Customer Alerts -->
+                    <div class="card">
+                        <div class="card-header bg-info text-white">
+                            <h4><i class="fas fa-users"></i> Customer Trading Alerts</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Users can create their own alerts here:</p>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" id="user-alert" placeholder="Enter your alert">
+                                <button class="btn btn-primary" onclick="addUserAlert()">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            <div id="user-alerts-list">
+                                <div class="alert alert-light">
+                                    <i class="fas fa-user"></i> John: "BTC to hit $70k this week"
+                                </div>
+                                <div class="alert alert-light">
+                                    <i class="fas fa-user"></i> Sarah: "ETH support at $3,400"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Pages (Hidden by default) -->
+        <div id="email-page" class="page-content" style="display: none;">
+            <div class="page-preview">
+                <h2><i class="fas fa-envelope"></i> Email Page</h2>
+                <p>This page would show email communications, notifications, and alerts sent via email.</p>
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Sample Email Features:</h5>
+                        <ul>
+                            <li>Alert notifications via email</li>
+                            <li>Daily trading summaries</li>
+                            <li>Market analysis reports</li>
+                            <li>User communication</li>
+                        </ul>
+                        <button class="demo-btn" onclick="sendTestEmail()">
+                            <i class="fas fa-paper-plane"></i> Send Test Email
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="settings-page" class="page-content" style="display: none;">
+            <div class="page-preview">
+                <h2><i class="fas fa-cog"></i> Settings Page</h2>
+                <p>User settings and preferences configuration.</p>
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Available Settings:</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Notification Preferences</label>
+                            <select class="form-select">
+                                <option>Email Only</option>
+                                <option>SMS Only</option>
+                                <option>Both Email & SMS</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Trading Risk Level</label>
+                            <select class="form-select">
+                                <option>Low Risk</option>
+                                <option>Medium Risk</option>
+                                <option>High Risk</option>
+                            </select>
+                        </div>
+                        <button class="demo-btn">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="support-page" class="page-content" style="display: none;">
+            <div class="page-preview">
+                <h2><i class="fas fa-question-circle"></i> Support/Help Page</h2>
+                <p>Customer support and help resources.</p>
+                <div class="card">
+                    <div class="card-body">
+                        <h5>Support Features:</h5>
+                        <ul>
+                            <li>FAQ Section</li>
+                            <li>Live Chat Support</li>
+                            <li>Contact Form</li>
+                            <li>Knowledge Base</li>
+                        </ul>
+                        <div class="mb-3">
+                            <label class="form-label">Your Question</label>
+                            <textarea class="form-control" rows="3" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button class="demo-btn">
+                            <i class="fas fa-paper-plane"></i> Submit Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="signin-page" class="page-content" style="display: none;">
+            <div class="page-preview">
+                <h2><i class="fas fa-sign-in-alt"></i> Sign In Page</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="user@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="••••••••">
+                        </div>
+                        <button class="demo-btn w-100">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </button>
+                        <p class="text-center mt-3">
+                            <a href="#" onclick="showPage('signup')">Don't have an account? Sign Up</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="signup-page" class="page-content" style="display: none;">
+            <div class="page-preview">
+                <h2><i class="fas fa-user-plus"></i> Sign Up Page</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" placeholder="John Doe">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" placeholder="user@example.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="••••••••">
+                        </div>
+                        <button class="demo-btn w-100">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+                        <p class="text-center mt-3">
+                            <a href="#" onclick="showPage('signin')">Already have an account? Sign In</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-4 text-center" style="background-color: var(--dark-color); color: white; border-radius: 10px;">
+        <div class="container">
+            <h5><i class="fas fa-chart-line"></i> TradingAlerts Pro - Sample Preview</h5>
+            <p>This is a functional sample of a trading alerts website with all requested features.</p>
+            <p><strong>Features demonstrated:</strong> Trading alerts, price graphs, alert creation, all pages, customer alerts</p>
+            <p class="mb-0">&copy; 2024 Sample Preview | Not deployed to Hostinger</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Chart
+        const ctx = document.getElementById('priceChart').getContext('2d');
+        let priceChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Day 1', 'Day 2', 'Day 3', '

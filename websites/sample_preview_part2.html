@@ -1,0 +1,197 @@
+                    <p>4. Learns from market data to improve</p>
+                </div>
+                
+                <div class="ai-feature">
+                    <h4><i class="fas fa-user-check"></i> User Benefits</h4>
+                    <p>1. Never miss trading opportunities</p>
+                    <p>2. Reduce emotional trading decisions</p>
+                    <p>3. Save time on market analysis</p>
+                    <p>4. Improve trading results with AI</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <button class="nav-btn" style="background: #10b981; font-size: 18px; padding: 15px 30px;" onclick="testAIAlert()">
+                    <i class="fas fa-bell"></i> Test AI Alert
+                </button>
+            </div>
+        </div>
+        
+        <!-- Live Graph -->
+        <div class="live-graph">
+            <h2 class="graph-title">Live Price Graph</h2>
+            <div class="graph-container">
+                <div style="background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                        <div>
+                            <h3 style="color: #1f2937; margin-bottom: 5px;">Bitcoin (BTC)</h3>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 28px; font-weight: 700; color: #10b981;">$63,450</span>
+                                <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 5px 10px; border-radius: 5px; font-weight: 600;">+3.2%</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 style="color: #1f2937; margin-bottom: 5px;">Ethereum (ETH)</h3>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 28px; font-weight: 700; color: #ef4444;">$3,450</span>
+                                <span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 5px 10px; border-radius: 5px; font-weight: 600;">-1.5%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Graph Visualization -->
+                    <div style="height: 200px; background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(239, 68, 68, 0.1) 100%); border-radius: 10px; position: relative; margin: 20px 0;">
+                        <!-- Simulated graph lines -->
+                        <div style="position: absolute; top: 20%; left: 10%; right: 10%; height: 2px; background: #10b981;"></div>
+                        <div style="position: absolute; top: 50%; left: 10%; right: 10%; height: 2px; background: #e5e7eb;"></div>
+                        <div style="position: absolute; top: 80%; left: 10%; right: 10%; height: 2px; background: #ef4444;"></div>
+                        
+                        <!-- Data points -->
+                        <div style="position: absolute; top: 15%; left: 15%; width: 10px; height: 10px; background: #10b981; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 25%; left: 30%; width: 10px; height: 10px; background: #10b981; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 20%; left: 45%; width: 10px; height: 10px; background: #10b981; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 30%; left: 60%; width: 10px; height: 10px; background: #10b981; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 25%; left: 75%; width: 10px; height: 10px; background: #10b981; border-radius: 50%;"></div>
+                        <div style="position: absolute; top: 20%; left: 90%; width: 10px; height: 10px; background: #10b981; border-radius: 50%;"></div>
+                        
+                        <!-- Connecting lines -->
+                        <div style="position: absolute; top: 15%; left: 15%; width: 15%; height: 10%; border-top: 2px solid #10b981; border-right: 2px solid #10b981; border-radius: 0 10px 0 0;"></div>
+                        <div style="position: absolute; top: 20%; left: 30%; width: 15%; height: 0; border-top: 2px solid #10b981;"></div>
+                        <div style="position: absolute; top: 25%; left: 45%; width: 15%; height: 5%; border-bottom: 2px solid #10b981; border-right: 2px solid #10b981; border-radius: 0 0 10px 0;"></div>
+                        <div style="position: absolute; top: 30%; left: 60%; width: 15%; height: 0; border-top: 2px solid #10b981;"></div>
+                        <div style="position: absolute; top: 25%; left: 75%; width: 15%; height: 5%; border-top: 2px solid #10b981; border-right: 2px solid #10b981; border-radius: 0 10px 0 0;"></div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; padding: 0 10px;">
+                        <span style="color: #6b7280;">00:00</span>
+                        <span style="color: #6b7280;">04:00</span>
+                        <span style="color: #6b7280;">08:00</span>
+                        <span style="color: #6b7280;">12:00</span>
+                        <span style="color: #6b7280;">16:00</span>
+                        <span style="color: #6b7280;">20:00</span>
+                        <span style="color: #6b7280; font-weight: 600;">Now</span>
+                    </div>
+                </div>
+                
+                <div class="graph-controls">
+                    <button class="graph-btn active" onclick="changeGraph('1h')">1H</button>
+                    <button class="graph-btn" onclick="changeGraph('24h')">24H</button>
+                    <button class="graph-btn" onclick="changeGraph('7d')">7D</button>
+                    <button class="graph-btn" onclick="changeGraph('30d')">30D</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <div style="display: inline-flex; align-items: center; background: #f0f9ff; padding: 15px 25px; border-radius: 10px; gap: 15px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700; color: #3b82f6;">87/100</div>
+                        <div style="color: #6b7280; font-size: 14px;">AI Score</div>
+                    </div>
+                    <div style="height: 40px; width: 2px; background: #d1d5db;"></div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700; color: #10b981;">Bullish</div>
+                        <div style="color: #6b7280; font-size: 14px;">Market Sentiment</div>
+                    </div>
+                    <div style="height: 40px; width: 2px; background: #d1d5db;"></div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 24px; font-weight: 700; color: #f59e0b;">High</div>
+                        <div style="color: #6b7280; font-size: 14px;">AI Confidence</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div style="margin-bottom: 30px;">
+                <div style="font-size: 24px; font-weight: 700; margin-bottom: 10px;">
+                    <i class="fas fa-robot"></i> TradingAI Pro
+                </div>
+                <p>AI-powered trading alerts platform</p>
+                <p>Never miss a trading opportunity again</p>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+                <button class="nav-btn" style="background: rgba(255, 255, 255, 0.1);" onclick="showAlert('Telegram clicked')">
+                    <i class="fab fa-telegram"></i> Telegram
+                </button>
+                <button class="nav-btn" style="background: rgba(255, 255, 255, 0.1);" onclick="showAlert('Twitter clicked')">
+                    <i class="fab fa-twitter"></i> Twitter
+                </button>
+                <button class="nav-btn" style="background: rgba(255, 255, 255, 0.1);" onclick="showAlert('Discord clicked')">
+                    <i class="fab fa-discord"></i> Discord
+                </button>
+            </div>
+            
+            <div>
+                <p>📧 support@tradingaipro.com | 📞 +1 (555) 123-4567</p>
+                <p style="margin-top: 20px; font-size: 14px; opacity: 0.7;">
+                    This is a SAMPLE PREVIEW. All features shown will work in the actual website.
+                </p>
+                <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">
+                    Actual website will have: Working AI agent, Real database, Payment gateway, Live data
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple alert function
+        function showAlert(message) {
+            alert("✅ Button Working!\n\n" + message + "\n\nIn actual website, this would perform the actual action.");
+        }
+        
+        // Subscription function
+        function subscribe(plan) {
+            const plans = {
+                'free': {name: 'Free Plan', price: '$0'},
+                'normal': {name: 'Normal Plan', price: '$29'},
+                'premium': {name: 'Premium Plan', price: '$99'}
+            };
+            
+            const selected = plans[plan];
+            alert(`🎉 ${selected.name} Selected!\n\nPrice: ${selected.price}/month\n\nIn actual website:\n• Payment gateway would be integrated\n• AI agent would be activated\n• You would start receiving alerts`);
+        }
+        
+        // Test AI Alert
+        function testAIAlert() {
+            const alerts = [
+                "🚨 AI ALERT: BTC breaking resistance at $64,000",
+                "⚠️ AI ALERT: ETH showing weakness at $3,500",
+                "📈 AI ALERT: SOL momentum increasing",
+                "📉 AI ALERT: Market volatility increasing"
+            ];
+            
+            const randomAlert = alerts[Math.floor(Math.random() * alerts.length)];
+            alert(`🤖 AI Agent Test Alert:\n\n${randomAlert}\n\nIn actual website, this would be sent to subscribed users.`);
+        }
+        
+        // Change graph timeframe
+        function changeGraph(timeframe) {
+            // Update active button
+            document.querySelectorAll('.graph-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show message
+            const timeframes = {
+                '1h': '1 Hour',
+                '24h': '24 Hours',
+                '7d': '7 Days',
+                '30d': '30 Days'
+            };
+            
+            console.log(`Graph changed to ${timeframes[timeframe]} view`);
+        }
+        
+        // Initialize
+        console.log('Trading AI Website Sample Preview Loaded');
+        console.log('All buttons are functional in this preview');
+        console.log('Actual website would have full backend and AI agent');
+    </script>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>

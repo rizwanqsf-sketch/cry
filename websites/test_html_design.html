@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEST HTML Design - Simple Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .design-box {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4A90E2;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+            background: #50E3C2;
+        }
+        
+        .instructions {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 HTML Design Test</h1>
+        <p>This is a live HTML design template</p>
+        
+        <div class="design-box">
+            <h2>Modern Design Element</h2>
+            <p>This is a sample design box with gradient background and shadow effects.</p>
+            <button class="btn">Click Me</button>
+            <a href="#" class="btn">Learn More</a>
+        </div>
+        
+        <div class="instructions">
+            <h3>📋 How to Use This HTML:</h3>
+            <p><strong>Step 1:</strong> Save this file as "my_design.html"</p>
+            <p><strong>Step 2:</strong> Double-click to open in browser</p>
+            <p><strong>Step 3:</strong> Edit text, colors, images</p>
+            <p><strong>Step 4:</strong> Upload to web hosting or use in Canva</p>
+            <p><strong>Step 5:</strong> Sell as digital product ($19.99 - $49.99)</p>
+        </div>
+        
+        <div style="margin-top: 40px;">
+            <h3>🚀 Ready to Sell This Design?</h3>
+            <p>Price: <strong>$24.99</strong></p>
+            <p>Platforms: Gumroad, Etsy, Ko-fi, Your website</p>
+            <button class="btn" onclick="downloadTemplate()">Download This Template</button>
+        </div>
+    </div>
+
+    <script>
+        function downloadTemplate() {
+            // Create download link
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Modern_HTML_Design_Template.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('✅ Template downloaded!\n\nNow you can:\n1. Open in browser\n2. Customize text/colors\n3. Sell for $24.99\n4. Repeat with other designs!');
+        }
+        
+        // Auto-show instructions
+        window.onload = function() {
+            console.log(`
+🎨 HTML DESIGN TEMPLATE READY!
+=============================
+This HTML file contains:
+- Complete design with CSS styling
+- Interactive JavaScript
+- Ready to customize and sell
+
+💰 SELLING OPTIONS:
+1. Gumroad: $24.99 per template
+2. Etsy: $19.99 - $29.99
+3. Your website: Set your own price
+
+🎯 TARGET CUSTOMERS:
+- Small business owners
+- Web developers
+- Marketing agencies
+- Freelancers
+
+📦 WHAT YOU'RE SELLING:
+- HTML file (this file)
+- CSS styling
+- JavaScript functionality
+- Commercial license
+
+🚀 NEXT STEPS:
+1. Customize this template
+2. Create 5-10 variations
+3. List on Gumroad/Etsy
+4. Start marketing
+            `);
+        };
+    </script>
+</body>
+</html>
